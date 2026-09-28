@@ -1,0 +1,93 @@
+.app-navigation {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 max(20px, calc((100vw - 920px) / 2));
+  color: #f8f5ff;
+  background: rgba(16, 13, 35, .97);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.app-brand { font-weight: 800; color: #fff; }
+.app-navigation-links { display: flex; align-items: center; gap: 22px; }
+.app-navigation a, .app-navigation button { color: #c7bfd7; font-size: 13px; }
+.app-navigation a:hover, .app-navigation button:hover, .app-navigation a[aria-current="page"] { color: #fff; }
+.app-navigation button { padding: 8px 12px; border: 1px solid rgba(181, 133, 244, .45); border-radius: 10px; background: transparent; cursor: pointer; }
+.app-role { padding: 5px 9px; border-radius: 999px; color: #d8bdff; background: rgba(150, 96, 224, .18); font-size: 11px; }
+
+.auth-shell {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 42px 18px 56px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 14% 10%, rgba(106, 68, 170, .30), transparent 37%),
+    radial-gradient(ellipse at 90% 80%, rgba(45, 92, 135, .18), transparent 35%),
+    linear-gradient(145deg, #14102d 0%, #0c0a20 68%, #11132b 100%);
+}
+.auth-panel {
+  width: min(100%, 440px);
+  padding: 36px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(39, 32, 67, .96), rgba(24, 23, 49, .97));
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .36);
+  animation: auth-enter .35s ease-out both;
+}
+.auth-panel-wide { width: min(100%, 600px); }
+.auth-mark { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid rgba(195, 155, 255, .4); border-radius: 14px; color: #dfcaff; background: linear-gradient(135deg, rgba(136, 87, 211, .4), rgba(58, 87, 145, .35)); font-size: 21px; }
+.auth-eyebrow { margin: 0 0 8px; color: #b8a7d5; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+.auth-panel h1, .profile-heading h1 { margin: 0; color: #fff; font-size: 32px; line-height: 1.15; }
+.auth-intro { margin: 10px 0 26px; color: #aaa3bd; font-size: 14px; line-height: 1.5; }
+.auth-form { display: grid; gap: 9px; }
+.auth-form label { margin-top: 7px; color: #e4deed; font-size: 12px; font-weight: 700; }
+.auth-form input { width: 100%; min-width: 0; height: 46px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; outline: 0; color: #fff; background: rgba(9, 8, 24, .6); }
+.auth-form input:focus { border-color: #a979e7; box-shadow: 0 0 0 3px rgba(145, 87, 219, .18); }
+.password-field { position: relative; }
+.password-field input { padding-right: 66px; }
+.password-toggle { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); padding: 6px 8px; border: 0; border-radius: 7px; color: #c7a7f4; background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; }
+.password-toggle:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+.auth-submit { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; border: 0; border-radius: 11px; color: #fff; background: linear-gradient(100deg, #8651c9, #526bb2); box-shadow: 0 9px 24px rgba(98, 70, 164, .3); font-weight: 800; cursor: pointer; }
+.auth-submit:hover:not(:disabled) { filter: brightness(1.1); }
+.auth-submit:disabled { opacity: .7; cursor: wait; }
+.auth-error { margin: 5px 0 0; padding: 10px 12px; border: 1px solid rgba(255, 131, 151, .35); border-radius: 9px; color: #ffc1ca; background: rgba(143, 40, 63, .2); font-size: 12px; line-height: 1.45; }
+.auth-switch { margin: 22px 0 0; color: #a9a1b8; text-align: center; font-size: 12px; }
+.auth-switch a { color: #d4b4ff; font-weight: 800; }
+.auth-spinner { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: auth-spin .7s linear infinite; }
+.auth-loading { min-height: 60vh; display: grid; place-items: center; color: #d6c9e7; background: #100d25; }
+.register-form { grid-template-columns: 1fr; }
+.register-form label { align-self: end; }
+.register-form input, .register-form .password-field { grid-column: span 1; }
+.register-form label[for="register-password"], .register-form label[for="confirmPassword"] { grid-column: auto; }
+.register-error, .register-submit { grid-column: 1 / -1; }
+.profile-shell { min-height: calc(100vh - 64px); padding: 42px 18px 90px; color: #fff; background: linear-gradient(160deg, #14102d, #0c0a20); }
+.profile-heading, .profile-panel { width: min(100%, 720px); margin: 0 auto; }
+.profile-heading { margin-bottom: 20px; }
+.profile-heading h1 { font-size: 30px; }
+.profile-panel { overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: rgba(37, 31, 62, .8); }
+.profile-row { min-height: 63px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.profile-row:last-child { border-bottom: 0; }
+.profile-row span { color: #a79eb9; font-size: 13px; }
+.profile-row strong { max-width: 70%; overflow-wrap: anywhere; color: #f5f1fc; text-align: right; font-size: 14px; }
+.profile-back { display: inline-block; width: min(100%, 720px); margin: 18px auto 0; color: #c9a8f6; font-size: 13px; }
+@keyframes auth-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes auth-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  .app-navigation { min-height: 58px; padding: 0 14px; }
+  .app-navigation-links { gap: 12px; }
+  .app-navigation a, .app-navigation button { font-size: 12px; }
+  .auth-shell { min-height: calc(100vh - 58px); padding: 26px 14px 38px; }
+  .auth-panel { padding: 27px 22px; border-radius: 19px; }
+  .auth-panel h1 { font-size: 28px; }
+}
+@media (max-width: 420px) {
+  .app-navigation-links { gap: 9px; }
+  .app-role { display: none; }
+  .register-form { grid-template-columns: 1fr; }
+  .register-error, .register-submit { grid-column: auto; }
+  .profile-row { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .profile-row strong { max-width: 100%; text-align: left; }
+}

@@ -1,0 +1,28 @@
+.admin-qaida-panel { margin: 22px 0; padding: 22px; border: 1px solid rgba(255,255,255,.09); border-radius: 18px; background: linear-gradient(145deg, rgba(43,37,69,.9), rgba(27,30,54,.94)); }
+.admin-qaida-panel h2 { margin: 0 0 16px; font-size: 20px; }
+.admin-section-list { overflow: hidden; border: 1px solid rgba(255,255,255,.07); border-radius: 13px; background: rgba(15,13,32,.35); }
+.admin-section-row { min-height: 66px; display: flex; align-items: center; gap: 12px; padding: 10px 13px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.admin-section-row:last-child { border-bottom: 0; }
+.admin-section-row.selected { background: rgba(143,94,201,.12); }
+.admin-section-select { min-width: 0; flex: 1; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.admin-section-select .qaida-section-copy { display: grid; gap: 4px; }
+.admin-section-select strong, .admin-section-row strong { color: #f8f5fc; font-size: 13px; }
+.admin-section-select small, .admin-section-row small { color: #a59db4; font-size: 11px; line-height: 1.45; }
+.admin-actions, .admin-form-actions { display: flex; align-items: center; gap: 8px; }
+.admin-actions button, .admin-form-actions > button:not(.public-button) { padding: 7px 10px; border: 1px solid rgba(181,133,244,.3); border-radius: 9px; color: #d7c7e9; background: rgba(255,255,255,.035); font-size: 11px; cursor: pointer; }
+.admin-content-form { display: grid; gap: 12px; max-width: 680px; margin-top: 20px; }
+.admin-content-form h3 { margin: 0; font-size: 16px; }
+.admin-content-form > label, .admin-section-picker { display: grid; gap: 6px; color: #d8d1e4; font-size: 12px; font-weight: 700; }
+.admin-content-form input:not([type="checkbox"]), .admin-content-form textarea, .admin-section-picker select { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; outline: 0; color: #fff; background: rgba(10,9,25,.65); font: inherit; }
+.admin-content-form textarea { min-height: 80px; resize: vertical; }
+.admin-content-form input:focus, .admin-content-form textarea:focus, .admin-section-picker select:focus { border-color: #a979e7; }
+.admin-section-picker { max-width: 440px; margin-bottom: 14px; }
+.admin-published-toggle { display: flex !important; align-items: center; grid-template-columns: auto 1fr; }
+.admin-published-toggle input { accent-color: #9460ce; }
+.admin-form-actions { margin-top: 3px; }
+.admin-notice { padding: 10px 12px; border: 1px solid rgba(120,205,160,.25); border-radius: 9px; color: #b7e3c9; background: rgba(48,120,80,.12); font-size: 12px; }
+@media (max-width: 520px) {
+  .admin-qaida-panel { padding: 15px; }
+  .admin-section-row { align-items: flex-start; }
+  .admin-actions { flex-direction: column; align-items: stretch; }
+}

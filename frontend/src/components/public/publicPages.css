@@ -1,0 +1,84 @@
+.public-page {
+  min-height: calc(100vh - 64px);
+  padding: 0 18px 74px;
+  color: #f8f5ff;
+  background:
+    linear-gradient(180deg, rgba(70, 45, 112, .22), transparent 430px),
+    linear-gradient(155deg, #15112e 0%, #0c0a20 58%, #11142b 100%);
+}
+.public-hero, .public-section { width: min(100%, 1080px); margin: 0 auto; }
+.public-hero { min-height: 420px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr); align-items: center; gap: 48px; padding: 64px 0 54px; }
+.public-eyebrow { margin: 0 0 11px; color: #b9a6d8; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.public-hero h1 { margin: 0; color: #fff; font-size: 58px; line-height: 1.08; }
+.public-hero-subtitle { margin: 14px 0 12px; color: #d8c3f5; font-size: 20px; font-weight: 700; }
+.public-hero-description { max-width: 560px; margin: 0; color: #b5afc4; font-size: 15px; line-height: 1.75; }
+.public-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+.public-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 17px; border: 1px solid transparent; border-radius: 12px; font-size: 13px; font-weight: 800; transition: transform .18s ease, filter .18s ease, background .18s ease; }
+.public-button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.public-button-primary { color: #fff; background: linear-gradient(105deg, #8050c4, #4e68ad); box-shadow: 0 10px 28px rgba(81, 59, 142, .3); }
+.public-button-secondary { border-color: rgba(199, 174, 232, .32); color: #e5d8f6; background: rgba(255, 255, 255, .04); }
+.hadith-card { position: relative; overflow: hidden; padding: 27px; border: 1px solid rgba(191, 150, 236, .24); border-radius: 20px; background: linear-gradient(145deg, rgba(53, 42, 82, .94), rgba(29, 38, 67, .97)); box-shadow: 0 20px 55px rgba(0, 0, 0, .24); }
+.hadith-card::before { content: '“'; position: absolute; top: 18px; right: 23px; color: rgba(205, 173, 243, .12); font-family: Georgia, serif; font-size: 100px; line-height: 1; }
+.hadith-card h2 { position: relative; margin: 0 0 19px; font-size: 19px; }
+.hadith-card blockquote { position: relative; margin: 0; color: #f1eafa; font-family: Georgia, 'Times New Roman', serif; font-size: 19px; line-height: 1.6; }
+.hadith-attribution { margin: 21px 0 5px; color: #dfc8f7; font-size: 13px; font-weight: 700; }
+.hadith-reference { margin: 0; color: #a69bb7; font-size: 11px; }
+.public-section { padding: 49px 0; border-top: 1px solid rgba(255, 255, 255, .075); }
+.public-section-heading { max-width: 680px; margin-bottom: 24px; }
+.public-section-heading h2 { margin: 0 0 10px; color: #fff; font-size: 29px; line-height: 1.2; }
+.public-section-heading > p:not(.public-eyebrow) { margin: 0 0 10px; color: #aaa4b8; font-size: 13px; line-height: 1.7; }
+.learning-path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.public-subject-card { min-width: 0; padding: 23px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 18px; background: linear-gradient(145deg, rgba(43, 37, 69, .9), rgba(27, 30, 54, .94)); box-shadow: 0 14px 36px rgba(0, 0, 0, .16); }
+.qaida-public-card { grid-column: 1 / -1; }
+.subject-card-heading { display: flex; align-items: flex-start; gap: 14px; }
+.subject-number { width: 43px; height: 43px; flex: 0 0 43px; display: grid; place-items: center; border: 1px solid rgba(189, 146, 239, .26); border-radius: 13px; color: #d9bcf7; background: rgba(132, 82, 192, .17); font-size: 12px; font-weight: 800; }
+.public-subject-card h3 { margin: 1px 0 7px; color: #fff; font-size: 18px; }
+.public-subject-card p { margin: 0; color: #aaa4b8; font-size: 12px; line-height: 1.6; }
+.qaida-path-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; row-gap: 9px; margin: 22px 0; padding-left: 24px; color: #d8d2e3; font-size: 12px; line-height: 1.45; }
+.qaida-path-list li { padding-left: 2px; }
+.qaida-path-list li::marker { color: #bd91ed; font-weight: 800; }
+.qaida-path-summary { margin: 22px 0 !important; color: #d8d2e3 !important; }
+.subject-action { margin-top: 1px; }
+.coming-soon-card { display: flex; min-height: 180px; flex-direction: column; align-items: flex-start; }
+.coming-soon-card .subject-number { margin-bottom: 6px; }
+.public-coming-label { margin-top: auto; padding: 7px 10px; border: 1px solid rgba(186, 150, 223, .2); border-radius: 999px; color: #c9b2e3; background: rgba(142, 95, 188, .12); font-size: 10px; font-weight: 800; }
+.journey-section { padding-bottom: 43px; }
+.journey-step-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.journey-step-card { min-height: 142px; padding: 18px; border: 1px solid rgba(255, 255, 255, .075); border-radius: 15px; background: rgba(37, 33, 61, .72); }
+.journey-step-number { display: inline-block; margin-bottom: 11px; color: #c6a3ee; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.journey-step-card h3 { margin: 0 0 7px; color: #f4effa; font-size: 14px; }
+.journey-step-card p { margin: 0; color: #a7a0b5; font-size: 11px; line-height: 1.6; }
+.journey-closing { margin: 24px 0 0; color: #d4b9f1; font-size: 14px; font-weight: 700; text-align: center; }
+.home-about-section { padding-bottom: 30px; }
+.about-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.about-feature-card { min-height: 178px; padding: 18px; border: 1px solid rgba(255, 255, 255, .075); border-radius: 15px; background: linear-gradient(145deg, rgba(41, 36, 66, .86), rgba(26, 31, 55, .9)); }
+.about-feature-icon { display: inline-grid; width: 38px; height: 38px; place-items: center; margin-bottom: 13px; border: 1px solid rgba(190, 149, 235, .18); border-radius: 12px; background: rgba(138, 88, 192, .15); font-size: 18px; }
+.about-feature-card h3 { margin: 0 0 7px; color: #f5f0fb; font-size: 13px; }
+.about-feature-card p { margin: 0; color: #a7a0b5; font-size: 11px; line-height: 1.6; }
+.about-more-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 21px; color: #d0aff3; font-size: 12px; font-weight: 800; }
+.about-more-link:hover { color: #fff; }
+.public-about-page { padding-top: 20px; }
+.public-about-section { padding-top: 48px; }
+
+@media (max-width: 760px) {
+  .public-hero { grid-template-columns: 1fr; gap: 28px; padding-top: 46px; }
+  .hadith-card { max-width: 560px; }
+  .about-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .public-page { min-height: calc(100vh - 58px); padding: 0 14px 48px; }
+  .public-hero { min-height: auto; gap: 25px; padding: 39px 0 35px; }
+  .public-hero h1 { font-size: 42px; }
+  .public-hero-subtitle { font-size: 17px; }
+  .public-hero-description { font-size: 13px; }
+  .hadith-card { padding: 21px; border-radius: 16px; }
+  .hadith-card blockquote { font-size: 17px; }
+  .public-section { padding: 35px 0; }
+  .public-section-heading h2 { font-size: 24px; }
+  .learning-path-grid, .qaida-path-list { grid-template-columns: 1fr; }
+  .qaida-public-card { padding: 18px; }
+  .public-subject-card { padding: 18px; }
+  .journey-step-grid { grid-template-columns: 1fr; }
+  .journey-step-card { min-height: 0; }
+}

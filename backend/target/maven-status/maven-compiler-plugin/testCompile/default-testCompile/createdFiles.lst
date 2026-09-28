@@ -1,0 +1,6 @@
+com\learningapp\AuthenticationFlowTests.class
+com\learningapp\ApiContractTests.class
+com\learningapp\QaidaApiTests.class
+com\learningapp\AdminBootstrapIntegrationTests.class
+com\learningapp\AdminBootstrapTests.class
+com\learningapp\LearningAppApplicationTests.class

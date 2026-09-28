@@ -1,0 +1,31 @@
+package com.learningapp.dto;
+
+import com.learningapp.model.QaidaLesson;
+
+public class QaidaLessonResponse {
+    private final Long id;
+    private final Long sectionId;
+    private final String title;
+    private final String description;
+    private final String content;
+    private final Integer order;
+    private final boolean published;
+
+    public QaidaLessonResponse(QaidaLesson lesson) {
+        this.id = lesson.getId();
+        this.sectionId = lesson.getSection().getId();
+        this.title = lesson.getTitle();
+        this.description = lesson.getDescription();
+        this.content = lesson.getContent();
+        this.order = lesson.getDisplayOrder();
+        this.published = lesson.isPublished();
+    }
+
+    public Long getId() { return id; }
+    public Long getSectionId() { return sectionId; }
+    public String getTitle() { return title; }
+    public String getDescription() { return description; }
+    public String getContent() { return content; }
+    public Integer getOrder() { return order; }
+    public boolean isPublished() { return published; }
+}

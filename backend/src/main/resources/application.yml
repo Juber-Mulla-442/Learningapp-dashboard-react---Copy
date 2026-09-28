@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/juber
+    username: postgres
+    password: "0000"
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+jwt:
+    secret: 7f3c9a82b6e14d5f90a7c3e8b1d64f29c5a8e7b2d6f1a9c4e3b7d8f5a2c6e1
+    expiration: 86400000 # 1 day in milliseconds
+
+logging:
+  level:
+    org.springframework: INFO
+    com.learningapp: DEBUG
