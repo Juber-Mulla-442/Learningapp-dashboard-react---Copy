@@ -2,12 +2,9 @@ package com.learningapp.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -15,16 +12,13 @@ import java.util.Map;
 @Component
 public class JwtTokenProvider {
 
-    @Value("${jwt.secret}")
-    private String secretKey;
+    private final JwtSecretProvider jwtSecretProvider;
 
     @Value("${jwt.expiration}")
     private long expirationTime;
 
-    private SecretKey getSigningKey() {
-        return Keys.hmacShaKeyFor(
-                secretKey.getBytes(StandardCharsets.UTF_8)
-        );
+    public JwtTokenProvider(JwtSecretProvider jwtSecretProvider) {
+        this.jwtSecretProvider = jwtSecretProvider;
     }
 
     public String generateToken(String username) {
@@ -38,7 +32,7 @@ public class JwtTokenProvider {
                 .expiration(
                         new Date(System.currentTimeMillis() + expirationTime)
                 )
-                .signWith(getSigningKey())
+                .signWith(jwtSecretProvider.getSigningKey())
                 .compact();
     }
 
@@ -57,7 +51,7 @@ public class JwtTokenProvider {
     private Claims extractAllClaims(String token) {
 
         return Jwts.parser()
-                .verifyWith(getSigningKey())
+                .verifyWith(jwtSecretProvider.getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();

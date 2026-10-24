@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The persistence unit the benchmarks use.
+
+    The benchmarks build their own entity manager factory so they can measure the persistence
+    layer on its own, without the Spring container and without an external database server. The
+    database is an in-memory H2, so running the benchmarks never touches the development or the
+    production database.
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="benchmark" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>com.learningapp.model.Course</class>
+        <class>com.learningapp.model.Lesson</class>
+        <class>com.learningapp.model.Progress</class>
+        <class>com.learningapp.model.User</class>
+        <class>com.learningapp.model.UserRole</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:benchmark;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.open_in_view" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

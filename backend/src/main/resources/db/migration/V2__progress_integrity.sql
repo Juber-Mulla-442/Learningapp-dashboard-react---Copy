@@ -1,0 +1,46 @@
+-- =============================================================================
+-- Learning App - optional database level integrity constraints (NOT applied)
+-- =============================================================================
+--
+-- The application already enforces referential integrity for the progress
+-- table in the service layer. Deleting a user, a lesson or a course removes
+-- the progress rows that point at it.
+--
+-- This script adds the same guarantees at the database level. It is NOT run
+-- automatically: the backend has no Flyway and no Liquibase on the classpath.
+-- Apply it by hand, with a backup, only if you want the database to reject
+-- orphaned progress rows even when they are written outside the application.
+--
+-- BEFORE YOU RUN THIS
+--   1. Back up the database. The statements below are destructive.
+--   2. Delete the orphaned rows first. The statements below do that, but
+--      review them: they remove every progress row whose user or lesson is
+--      missing, and a lesson that was renamed or re-keyed by hand would be
+--      removed with it.
+--   3. Run the statements against a copy of the database first.
+--
+-- The foreign keys use ON DELETE CASCADE so that a row can never be removed
+-- while a progress row still points at it. The service layer already removes
+-- those rows, so the cascade normally has nothing left to do.
+-- =============================================================================
+
+-- Step 1 - report the orphaned rows. This only selects, it changes nothing.
+-- SELECT p.id, p.user_id, p.lesson_id
+--   FROM progress p
+--   LEFT JOIN users u ON u.id = p.user_id
+--   LEFT JOIN lesson l ON l.id = p.lesson_id
+--  WHERE u.id IS NULL OR l.id IS NULL;
+
+-- Step 2 - remove the orphaned rows.
+-- DELETE FROM progress p
+--  WHERE NOT EXISTS (SELECT 1 FROM users u WHERE u.id = p.user_id)
+--     OR NOT EXISTS (SELECT 1 FROM lesson l WHERE l.id = p.lesson_id);
+
+-- Step 3 - add the constraints.
+-- ALTER TABLE progress
+--     ADD CONSTRAINT fk_progress_user
+--         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE;
+--
+-- ALTER TABLE progress
+--     ADD CONSTRAINT fk_progress_lesson
+--         FOREIGN KEY (lesson_id) REFERENCES lesson (id) ON DELETE CASCADE;

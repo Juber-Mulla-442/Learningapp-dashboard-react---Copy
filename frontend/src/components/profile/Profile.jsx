@@ -13,7 +13,7 @@ const Profile = () => {
     ];
 
     return (
-        <main className="profile-shell">
+        <main className="profile-shell" id="main-content" tabIndex={-1}>
             <div className="profile-heading">
                 <p className="auth-eyebrow">YOUR ACCOUNT</p>
                 <h1>About you</h1>

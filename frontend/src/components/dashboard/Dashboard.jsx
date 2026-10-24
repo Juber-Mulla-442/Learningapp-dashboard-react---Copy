@@ -6,7 +6,7 @@ import './dashboard.css';
 const days = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 
 const tasks = [
-  { id: 'practice', icon: '📖', title: 'Practice today’s lesson', progress: '0/1', to: '/learn/noorani-qaida' },
+  { id: 'practice', icon: '📖', title: 'Practice Noorani Qaida', progress: '0/1', to: '/learn/noorani-qaida' },
   { id: 'surah', icon: '🕌', title: 'Read today’s Surah', progress: '0/1', to: '/learn' },
   { id: 'exercise', icon: '✍️', title: 'Complete today’s exercise', progress: '0/1', to: '/learn/noorani-qaida' },
 ];
@@ -24,7 +24,7 @@ const Dashboard = () => {
         for (const section of sections) {
           const lessons = await getPublishedQaidaLessons(section.id);
           if (lessons.length) {
-            navigate(`/learn/noorani-qaida/${section.id}/lesson/${lessons[0].id}`);
+            navigate(`/learn/noorani-qaida/${section.id}`);
             return;
           }
         }
@@ -46,7 +46,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="learning-dashboard">
+    <main className="learning-dashboard" id="main-content" tabIndex={-1}>
       <header className="dashboard-header">
         <div>
           <p className="eyebrow">YOUR LEARNING SPACE</p>
@@ -122,7 +122,7 @@ const Dashboard = () => {
         </button>
       </section>
 
-    </div>
+    </main>
   );
 };
 

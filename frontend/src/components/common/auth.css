@@ -53,6 +53,7 @@
 .auth-submit:hover:not(:disabled) { filter: brightness(1.1); }
 .auth-submit:disabled { opacity: .7; cursor: wait; }
 .auth-error { margin: 5px 0 0; padding: 10px 12px; border: 1px solid rgba(255, 131, 151, .35); border-radius: 9px; color: #ffc1ca; background: rgba(143, 40, 63, .2); font-size: 12px; line-height: 1.45; }
+.auth-success { margin: 5px 0 0; padding: 10px 12px; border: 1px solid rgba(120, 205, 160, .3); border-radius: 9px; color: #b7e3c9; background: rgba(48, 120, 80, .16); font-size: 12px; line-height: 1.45; }
 .auth-switch { margin: 22px 0 0; color: #a9a1b8; text-align: center; font-size: 12px; }
 .auth-switch a { color: #d4b4ff; font-weight: 800; }
 .auth-spinner { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: auth-spin .7s linear infinite; }

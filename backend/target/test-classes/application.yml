@@ -12,3 +12,15 @@ spring:
 jwt:
   secret: test_jwt_secret_key_for_unit_tests
   expiration: 86400000
+
+app:
+  jwt:
+    secret-file: .jwt-secret-test
+  cors:
+    allowed-origin-patterns: "http://localhost:*,http://127.0.0.1:*,http://10.*:*,http://192.168.*:*"
+  password-reset:
+    base-url: http://localhost:3000
+    token-ttl-minutes: 30
+    dev-mode: true
+    mail-from: no-reply@example.com
+    max-active-tokens-per-user: 3

@@ -8,6 +8,7 @@ public class QaidaLessonResponse {
     private final String title;
     private final String description;
     private final String content;
+    private final String letters;
     private final Integer order;
     private final boolean published;
 
@@ -17,6 +18,7 @@ public class QaidaLessonResponse {
         this.title = lesson.getTitle();
         this.description = lesson.getDescription();
         this.content = lesson.getContent();
+        this.letters = lesson.getLetters();
         this.order = lesson.getDisplayOrder();
         this.published = lesson.isPublished();
     }
@@ -26,6 +28,7 @@ public class QaidaLessonResponse {
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public String getContent() { return content; }
+    public String getLetters() { return letters; }
     public Integer getOrder() { return order; }
     public boolean isPublished() { return published; }
 }

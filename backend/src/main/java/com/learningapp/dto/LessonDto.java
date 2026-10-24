@@ -1,5 +1,7 @@
 package com.learningapp.dto;
 
+import com.learningapp.model.Lesson;
+
 public class LessonDto {
     private Long id;
     private String title;
@@ -37,5 +39,17 @@ public class LessonDto {
 
     public void setCourseId(Long courseId) {
         this.courseId = courseId;
+    }
+
+    /**
+     * Builds the representation of a lesson.
+     */
+    public static LessonDto from(Lesson lesson) {
+        LessonDto dto = new LessonDto();
+        dto.setId(lesson.getId());
+        dto.setTitle(lesson.getTitle());
+        dto.setContent(lesson.getContent());
+        dto.setCourseId(lesson.getCourseId());
+        return dto;
     }
 }

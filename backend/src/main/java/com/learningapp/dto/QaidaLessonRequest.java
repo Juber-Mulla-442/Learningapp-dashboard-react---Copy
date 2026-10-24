@@ -19,6 +19,8 @@ public class QaidaLessonRequest {
 
     private String content;
 
+    private String letters;
+
     @NotNull
     @Min(1)
     private Integer order;
@@ -33,6 +35,8 @@ public class QaidaLessonRequest {
     public void setDescription(String description) { this.description = description; }
     public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
+    public String getLetters() { return letters; }
+    public void setLetters(String letters) { this.letters = letters; }
     public Integer getOrder() { return order; }
     public void setOrder(Integer order) { this.order = order; }
     public boolean isPublished() { return published; }

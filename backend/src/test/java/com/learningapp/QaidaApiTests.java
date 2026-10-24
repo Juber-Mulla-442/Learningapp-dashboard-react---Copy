@@ -23,6 +23,8 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -74,7 +76,86 @@ class QaidaApiTests {
 
     @Test
         @Order(2)
-    void adminCanCreateUpdateAndDeleteSectionsAndUserCannotManageThem() throws Exception {
+        void seededAlphabetLessonPublishesTwentyEightLetters() throws Exception {
+            User user = createUser("qaida-alphabet-reader", UserRole.USER);
+            String userToken = loginToken(user.getUsername());
+
+            MvcResult lessonsResult = mockMvc.perform(get("/api/qaida/sections/1/lessons")
+                            .header("Authorization", bearer(userToken)))
+                    .andExpect(status().isOk()).andReturn();
+            JsonNode lessons = objectMapper.readTree(lessonsResult.getResponse().getContentAsString());
+            assertEquals(1, lessons.size());
+            assertEquals("The Alphabets", lessons.get(0).get("title").asText());
+
+            JsonNode letters = objectMapper.readTree(lessons.get(0).get("letters").asText());
+            assertEquals(28, letters.size());
+            assertEquals("ا", letters.get(0).get("letter").asText());
+        }
+
+        @Test
+        @Order(3)
+        void learnerExerciseResponsesOmitAnswerWhileAdminResponsesIncludeIt() throws Exception {
+            User user = createUser("qaida-exercise-reader", UserRole.USER);
+            User admin = createUser("qaida-exercise-admin", UserRole.ADMIN);
+            String userToken = loginToken(user.getUsername());
+            String adminToken = loginToken(admin.getUsername());
+
+            MvcResult lessonsResult = mockMvc.perform(get("/api/qaida/sections/1/lessons")
+                            .header("Authorization", bearer(userToken)))
+                    .andExpect(status().isOk()).andReturn();
+            JsonNode lessons = objectMapper.readTree(lessonsResult.getResponse().getContentAsString());
+            long lessonId = lessons.get(0).get("id").asLong();
+
+            String exerciseRequest = objectMapper.writeValueAsString(Map.of(
+                    "title", "Identify the letter",
+                    "instruction", "Choose the requested Arabic letter.",
+                    "exerciseType", "IDENTIFY",
+                    "content", "{\"prompt\":\"Choose Alif\",\"options\":[\"ا\",\"ب\"]}",
+                    "answer", "ا",
+                    "exerciseOrder", 1,
+                    "published", true
+            ));
+
+            MvcResult createdResult = mockMvc.perform(post("/api/admin/qaida/lessons/{lessonId}/exercises", lessonId)
+                            .header("Authorization", bearer(adminToken))
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(exerciseRequest))
+                    .andExpect(status().isCreated())
+                    .andReturn();
+            JsonNode createdExercise = objectMapper.readTree(createdResult.getResponse().getContentAsString());
+            long exerciseId = createdExercise.get("id").asLong();
+            assertTrue(createdExercise.has("answer"));
+
+            MvcResult learnerListResult = mockMvc.perform(
+                            get("/api/qaida/lessons/{lessonId}/exercises", lessonId)
+                                    .header("Authorization", bearer(userToken)))
+                    .andExpect(status().isOk()).andReturn();
+            JsonNode learnerExercise = objectMapper
+                    .readTree(learnerListResult.getResponse().getContentAsString()).get(0);
+            assertFalse(learnerExercise.has("answer"));
+            assertFalse(learnerExercise.has("correctAnswer"));
+            assertEquals("Identify the letter", learnerExercise.get("title").asText());
+
+            MvcResult learnerDetailResult = mockMvc.perform(
+                            get("/api/qaida/exercises/{exerciseId}", exerciseId)
+                                    .header("Authorization", bearer(userToken)))
+                    .andExpect(status().isOk()).andReturn();
+            JsonNode learnerDetail = objectMapper.readTree(learnerDetailResult.getResponse().getContentAsString());
+            assertFalse(learnerDetail.has("answer"));
+            assertFalse(learnerDetail.has("correctAnswer"));
+
+            MvcResult adminListResult = mockMvc.perform(
+                            get("/api/admin/qaida/lessons/{lessonId}/exercises", lessonId)
+                                    .header("Authorization", bearer(adminToken)))
+                    .andExpect(status().isOk()).andReturn();
+            JsonNode adminExercise = objectMapper.readTree(adminListResult.getResponse().getContentAsString()).get(0);
+            assertTrue(adminExercise.has("answer"));
+            assertEquals("ا", adminExercise.get("answer").asText());
+        }
+
+        @Test
+        @Order(4)
+        void adminCanCreateUpdateAndDeleteSectionsAndUserCannotManageThem() throws Exception {
         User user = createUser("qaida-section-user", UserRole.USER);
         User admin = createUser("qaida-section-admin", UserRole.ADMIN);
         String userToken = loginToken(user.getUsername());
@@ -123,8 +204,8 @@ class QaidaApiTests {
                 .andExpect(status().isBadRequest());
     }
 
-        @Test
-        @Order(3)
+    @Test
+    @Order(5)
     void adminManagesLessonsAndUsersReadOnlyPublishedLessonsInOrder() throws Exception {
         User user = createUser("qaida-lesson-user", UserRole.USER);
         User admin = createUser("qaida-lesson-admin", UserRole.ADMIN);
@@ -205,8 +286,8 @@ class QaidaApiTests {
                 .andExpect(status().isNoContent());
     }
 
-        @Test
-        @Order(4)
+    @Test
+    @Order(6)
     void adminLessonCreateRejectsInvalidSectionAndDuplicateOrder() throws Exception {
         User admin = createUser("qaida-validation-admin", UserRole.ADMIN);
         String token = loginToken(admin.getUsername());

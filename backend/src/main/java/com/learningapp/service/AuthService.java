@@ -1,10 +1,10 @@
 package com.learningapp.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.learningapp.dto.AuthRequest;
@@ -17,24 +17,32 @@ import com.learningapp.model.User;
 import com.learningapp.model.UserRole;
 import com.learningapp.repository.UserRepository;
 import com.learningapp.security.JwtTokenProvider;
+import com.learningapp.service.validation.UniqueIdentifierChecker;
+import com.learningapp.service.validation.ValidationUtils;
 
 @Service
 public class AuthService {
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
+    private final UserRepository userRepository;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final UserDetailsService userDetailsService;
+    private final PasswordEncoder passwordEncoder;
+    private final UniqueIdentifierChecker uniqueIdentifierChecker;
 
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private JwtTokenProvider jwtTokenProvider;
-
-    @Autowired
-    private UserDetailsService userDetailsService;
-
-    @Autowired
-    private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
+    public AuthService(AuthenticationManager authenticationManager,
+                       UserRepository userRepository,
+                       JwtTokenProvider jwtTokenProvider,
+                       UserDetailsService userDetailsService,
+                       PasswordEncoder passwordEncoder,
+                       UniqueIdentifierChecker uniqueIdentifierChecker) {
+        this.authenticationManager = authenticationManager;
+        this.userRepository = userRepository;
+        this.jwtTokenProvider = jwtTokenProvider;
+        this.userDetailsService = userDetailsService;
+        this.passwordEncoder = passwordEncoder;
+        this.uniqueIdentifierChecker = uniqueIdentifierChecker;
+    }
 
     public AuthResponse login(AuthRequest authRequest) {
         authenticationManager.authenticate(
@@ -48,15 +56,8 @@ public class AuthService {
     }
 
     public AuthResponse register(RegisterRequest request) {
-        if (!request.getPassword().equals(request.getConfirmPassword())) {
-            throw new IllegalArgumentException("Passwords do not match.");
-        }
-        if (userRepository.existsByUsername(request.getUsername())) {
-            throw new UserAlreadyExistsException("Username is already in use.");
-        }
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new UserAlreadyExistsException("Email is already in use.");
-        }
+        ValidationUtils.requireMatchingPasswords(request.getPassword(), request.getConfirmPassword());
+        uniqueIdentifierChecker.requireFreeForSignUp(request.getUsername(), request.getEmail());
 
         User user = new User();
         user.setUsername(request.getUsername().trim());

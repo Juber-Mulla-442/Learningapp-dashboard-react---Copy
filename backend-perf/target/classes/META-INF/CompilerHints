@@ -1,0 +1,14 @@
+dontinline,*.*_all_jmhStub
+dontinline,*.*_avgt_jmhStub
+dontinline,*.*_sample_jmhStub
+dontinline,*.*_ss_jmhStub
+dontinline,*.*_thrpt_jmhStub
+inline,com/learningapp/perf/CourseFetchBenchmark.readCoursesWithAJoinedLessonLookup
+inline,com/learningapp/perf/CourseFetchBenchmark.readCoursesWithALazyLessonLookup
+inline,com/learningapp/perf/CourseFetchBenchmark.readOneCourseWithAJointLessonLookup
+inline,com/learningapp/perf/CourseFetchBenchmark.setUpDatabase
+inline,com/learningapp/perf/CourseFetchBenchmark.tearDownDatabase
+inline,com/learningapp/perf/JwtTokenBenchmark.extractUsername
+inline,com/learningapp/perf/JwtTokenBenchmark.generateToken
+inline,com/learningapp/perf/JwtTokenBenchmark.setUp
+inline,com/learningapp/perf/JwtTokenBenchmark.validateToken

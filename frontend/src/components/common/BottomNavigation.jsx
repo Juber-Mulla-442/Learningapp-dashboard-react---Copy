@@ -25,7 +25,7 @@ const BottomNavigation = () => {
                         : null;
 
     return (
-        <nav className="bottom-nav" aria-label="Main navigation">
+        <nav className="bottom-nav" aria-label="Bottom navigation">
             {tabs.map((tab) => (
                 <Link
                     className={`nav-item${activeTab === tab.id ? ' active' : ''}`}

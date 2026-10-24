@@ -3,36 +3,26 @@ import apiClient from './apiClient';
 const API_URL = '/progress';
 
 export const getProgress = async (userId) => {
-    try {
-        const response = await apiClient.get(`${API_URL}/${userId}`);
-        return response.data;
-    } catch (error) {
-        throw error;
-    }
+    const response = await apiClient.get(`${API_URL}/${userId}`);
+    return response.data;
+};
+
+// Progress of a user within a single course, derived from the lessons of that course.
+export const getProgressByCourse = async (userId, courseId) => {
+    const response = await apiClient.get(`${API_URL}/${userId}/course/${courseId}`);
+    return response.data;
 };
 
 export const updateProgress = async (progressId, progressData) => {
-    try {
-        const response = await apiClient.put(`${API_URL}/${progressId}`, progressData);
-        return response.data;
-    } catch (error) {
-        throw error;
-    }
+    const response = await apiClient.put(`${API_URL}/${progressId}`, progressData);
+    return response.data;
 };
 
 export const deleteProgress = async (progressId) => {
-    try {
-        await apiClient.delete(`${API_URL}/${progressId}`);
-    } catch (error) {
-        throw error;
-    }
+    await apiClient.delete(`${API_URL}/${progressId}`);
 };
 
 export const createProgress = async (progressData) => {
-    try {
-        const response = await apiClient.post(API_URL, progressData);
-        return response.data;
-    } catch (error) {
-        throw error;
-    }
+    const response = await apiClient.post(API_URL, progressData);
+    return response.data;
 };

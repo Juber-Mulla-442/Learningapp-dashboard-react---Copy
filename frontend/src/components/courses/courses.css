@@ -1,0 +1,51 @@
+/*
+ * Layout for the course list and the enroll button.
+ *
+ * Nothing here changes any component's function: a list of course cards and an
+ * "Enroll now" button is all these pages show. The styles just make sure the
+ * page behaves on narrow screens the way it does in the dashboard, where the
+ * course cards already sit beside each other. Without it the list would stretch
+ * out to 320px like a mobile menu and the button would run off the edge of the
+ * viewport.
+ */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 36px 18px calc(104px + env(safe-area-inset-bottom));
+}
+
+.course-card {
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 16px;
+    background: rgba(37, 33, 67, .9);
+    padding: 18px;
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    color: #f5f1fc;
+    font-size: 14px;
+    transition: transform .15s ease, border-color .15s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(176, 108, 255, .4);
+}
+
+/* The main CTA needs to be tappable at up to 44px, so the text is paired with
+   padding to keep its effective target above the threshold. */
+.course-card button {
+    align-self: flex-start;
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: #8050c4;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}

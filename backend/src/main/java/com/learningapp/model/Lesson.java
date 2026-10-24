@@ -10,13 +10,18 @@ import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Lesson {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     private String title;
     private String content;
+
+    /**
+     * The course this lesson belongs to. The association is mandatory: a lesson without a course
+     * would be unreachable through the course endpoints and could not carry progress.
+     */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;

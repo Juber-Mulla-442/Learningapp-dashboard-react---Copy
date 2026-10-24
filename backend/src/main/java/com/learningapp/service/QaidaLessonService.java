@@ -2,24 +2,26 @@ package com.learningapp.service;
 
 import com.learningapp.dto.QaidaLessonRequest;
 import com.learningapp.dto.QaidaLessonResponse;
-import com.learningapp.exception.ResourceNotFoundException;
 import com.learningapp.model.QaidaLesson;
 import com.learningapp.model.QaidaSection;
 import com.learningapp.repository.QaidaLessonRepository;
+import com.learningapp.service.validation.RequestValidator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 
 import java.util.List;
 
 @Service
-public class QaidaLessonService {
+public class QaidaLessonService extends BaseService {
     private final QaidaLessonRepository lessonRepository;
     private final QaidaSectionService sectionService;
+    private final RequestValidator requestValidator;
 
-    public QaidaLessonService(QaidaLessonRepository lessonRepository, QaidaSectionService sectionService) {
+    public QaidaLessonService(QaidaLessonRepository lessonRepository, QaidaSectionService sectionService,
+                              RequestValidator requestValidator) {
         this.lessonRepository = lessonRepository;
         this.sectionService = sectionService;
+        this.requestValidator = requestValidator;
     }
 
     @Transactional(readOnly = true)
@@ -31,8 +33,7 @@ public class QaidaLessonService {
 
     @Transactional(readOnly = true)
     public QaidaLessonResponse getPublishedLesson(Long id) {
-        QaidaLesson lesson = lessonRepository.findByIdAndPublishedTrue(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Published Qaida lesson not found with id " + id));
+        QaidaLesson lesson = requireFound(lessonRepository.findByIdAndPublishedTrue(id), "Published Qaida lesson", id);
         return new QaidaLessonResponse(lesson);
     }
 
@@ -46,8 +47,8 @@ public class QaidaLessonService {
     @Transactional
     public QaidaLessonResponse createLesson(QaidaLessonRequest request) {
         QaidaSection section = sectionService.findSection(request.getSectionId());
-        ensureOrderAvailable(section.getId(), request.getOrder(), null);
-        validatePublishable(request);
+        requestValidator.requireFreeQaidaLessonOrder(section.getId(), request.getOrder(), null);
+        requestValidator.requirePublishableContent(request);
 
         QaidaLesson lesson = new QaidaLesson();
         lesson.setSection(section);
@@ -57,11 +58,10 @@ public class QaidaLessonService {
 
     @Transactional
     public QaidaLessonResponse updateLesson(Long id, QaidaLessonRequest request) {
-        QaidaLesson lesson = lessonRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Qaida lesson not found with id " + id));
+        QaidaLesson lesson = requireFound(lessonRepository.findById(id), "Qaida lesson", id);
         QaidaSection section = sectionService.findSection(request.getSectionId());
-        ensureOrderAvailable(section.getId(), request.getOrder(), id);
-        validatePublishable(request);
+        requestValidator.requireFreeQaidaLessonOrder(section.getId(), request.getOrder(), id);
+        requestValidator.requirePublishableContent(request);
 
         lesson.setSection(section);
         apply(lesson, request);
@@ -70,30 +70,17 @@ public class QaidaLessonService {
 
     @Transactional
     public void deleteLesson(Long id) {
-        QaidaLesson lesson = lessonRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Qaida lesson not found with id " + id));
+        QaidaLesson lesson = requireFound(lessonRepository.findById(id), "Qaida lesson", id);
         lessonRepository.delete(lesson);
-    }
-
-    private void ensureOrderAvailable(Long sectionId, Integer order, Long currentId) {
-        boolean exists = currentId == null
-                ? lessonRepository.existsBySection_IdAndDisplayOrder(sectionId, order)
-                : lessonRepository.existsBySection_IdAndDisplayOrderAndIdNot(sectionId, order, currentId);
-        if (exists) {
-            throw new IllegalArgumentException("A lesson in this section already uses order " + order + ".");
-        }
-    }
-
-    private void validatePublishable(QaidaLessonRequest request) {
-        if (request.isPublished() && !StringUtils.hasText(request.getContent())) {
-            throw new IllegalArgumentException("Published lessons require content.");
-        }
     }
 
     private void apply(QaidaLesson lesson, QaidaLessonRequest request) {
         lesson.setTitle(request.getTitle().trim());
         lesson.setDescription(request.getDescription().trim());
         lesson.setContent(request.getContent());
+        if (request.getLetters() != null) {
+            lesson.setLetters(request.getLetters());
+        }
         lesson.setDisplayOrder(request.getOrder());
         lesson.setPublished(request.isPublished());
     }

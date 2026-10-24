@@ -1,43 +1,68 @@
+-- =============================================================================
+-- Learning App - reference schema (NOT an executed migration)
+-- =============================================================================
+--
+-- This file documents the schema the application actually uses.
+--
+-- It is NOT run automatically. The backend has no Flyway and no Liquibase on
+-- the classpath, so nothing reads this directory at startup. The schema of a
+-- running instance is owned by Hibernate:
+--
+--     spring.jpa.hibernate.ddl-auto: update   (default and local profiles)
+--     spring.jpa.hibernate.ddl-auto: create-drop   (test profile)
+--
+-- A previous version of this file was written in MySQL dialect and described
+-- a `progress` table with a `course_id` column. That script never ran, so no
+-- database was ever created from it, and the table it described did not match
+-- the model. The `progress` table has always been keyed by lesson, exactly as
+-- the entity, the repository, the services and the API use it. The table below
+-- is the schema Hibernate generates, verified against a live instance.
+--
+-- If a versioned migration tool is introduced later (see Phase 7), this file
+-- is the natural starting point for V1, and `V2__progress_integrity.sql`
+-- next to it holds the optional database level constraints.
+-- =============================================================================
+
 -- Create table users (
-    id bigint not null auto_increment,
-    username varchar(255) not null,
-    password varchar(255) not null,
-    email varchar(255) not null,
-    created_at timestamp default current_timestamp,
-    updated_at timestamp default current_timestamp on update current_timestamp,
-    primary key (id)
-);
+--     id bigint not null auto_increment primary key,
+--     username varchar(255) not null unique,
+--     password varchar(255) not null,
+--     email varchar(255),
+--     name varchar(255),
+--     mobile_number varchar(255),
+--     role varchar(16) default 'USER'
+-- );
 
 -- Create table courses (
-    id bigint not null auto_increment,
-    title varchar(255) not null,
-    description text,
-    created_at timestamp default current_timestamp,
-    updated_at timestamp default current_timestamp on update current_timestamp,
-    primary key (id)
-);
+--     id bigint not null auto_increment primary key,
+--     title varchar(255),
+--     description varchar(255)
+-- );
 
--- Create table lessons (
-    id bigint not null auto_increment,
-    course_id bigint not null,
-    title varchar(255) not null,
-    content text,
-    created_at timestamp default current_timestamp,
-    updated_at timestamp default current_timestamp on update current_timestamp,
-    primary key (id),
-    foreign key (course_id) references courses(id) on delete cascade
-);
+-- The table name is singular because the entity does not override the default
+-- Hibernate naming. Do not rename it: `ddl-auto: update` would create a new,
+-- empty table and leave the existing one behind.
+-- Create table lesson (
+--     id bigint not null auto_increment primary key,
+--     title varchar(255),
+--     content varchar(255),
+--     course_id bigint not null,
+--     foreign key (course_id) references courses(id)
+-- );
 
+-- Progress is keyed by lesson. There is deliberately no `course_id` column:
+-- the course a lesson belongs to is already implied by the lesson itself, and
+-- storing a second copy of it is what let the table drift away from the
+-- lesson centric model used everywhere else.
+--
+-- `user_id` and `lesson_id` are plain identifiers rather than foreign keys.
+-- The referential integrity is enforced in the service layer: deleting a user,
+-- a lesson or a course removes the progress rows that point at it. See
+-- `V2__progress_integrity.sql` for the optional database level constraints.
 -- Create table progress (
-    id bigint not null auto_increment,
-    user_id bigint not null,
-    course_id bigint not null,
-    lesson_id bigint not null,
-    completed boolean default false,
-    created_at timestamp default current_timestamp,
-    updated_at timestamp default current_timestamp on update current_timestamp,
-    primary key (id),
-    foreign key (user_id) references users(id) on delete cascade,
-    foreign key (course_id) references courses(id) on delete cascade,
-    foreign key (lesson_id) references lessons(id) on delete cascade
-);
+--     id bigint not null auto_increment primary key,
+--     user_id bigint not null,
+--     lesson_id bigint not null,
+--     progress_percentage integer not null,
+--     constraint uk_progress_user_lesson unique (user_id, lesson_id)
+-- );

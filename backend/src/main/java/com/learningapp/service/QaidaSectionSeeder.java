@@ -4,12 +4,14 @@ import com.learningapp.model.QaidaSection;
 import com.learningapp.repository.QaidaSectionRepository;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Component
+@Order(1)
 public class QaidaSectionSeeder implements ApplicationRunner {
     private final QaidaSectionRepository sectionRepository;
 

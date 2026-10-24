@@ -1,9 +1,14 @@
 spring:
+  # Optional local overrides. A `.env` file (KEY=VALUE lines) placed next to the
+  # running application is picked up automatically. See backend/.env.example.
+  config:
+    import: "optional:file:.env[.properties]"
+
   datasource:
-    url: jdbc:postgresql://localhost:5432/juber
-    username: postgres
-    password: "0000"
-    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/juber}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:0000}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
 
   jpa:
     hibernate:
@@ -13,14 +18,58 @@ spring:
       hibernate:
         format_sql: true
 
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:25}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 jwt:
-    secret: 7f3c9a82b6e14d5f90a7c3e8b1d64f29c5a8e7b2d6f1a9c4e3b7d8f5a2c6e1
-    expiration: 86400000 # 1 day in milliseconds
+  # Leave empty to let the application resolve a secret from app.jwt.secret-file.
+  # Always set JWT_SECRET in production.
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:86400000} # 1 day in milliseconds
+
+app:
+  jwt:
+    # Fallback location used only when JWT_SECRET is not provided.
+    secret-file: ${JWT_SECRET_FILE:.jwt-secret}
+  cors:
+    # Comma separated list of allowed origin patterns.
+    allowed-origin-patterns: "${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*,http://10.*:*,http://192.168.*:*}"
+  docs:
+    # Shown in the generated OpenAPI documentation.
+    title: ${API_DOCS_TITLE:Learning App API}
+    description: ${API_DOCS_DESCRIPTION:REST API for managing users, courses, lessons and learner progress.}
+    version: ${API_DOCS_VERSION:1.0.0}
+  password-reset:
+    base-url: ${PASSWORD_RESET_BASE_URL:http://localhost:3000}
+    token-ttl-minutes: ${PASSWORD_RESET_TOKEN_TTL_MINUTES:30}
+    dev-mode: ${PASSWORD_RESET_DEV_MODE:false}
+    mail-from: ${MAIL_FROM:no-reply@example.com}
+    max-active-tokens-per-user: ${PASSWORD_RESET_MAX_ACTIVE_TOKENS:3}
 
 logging:
   level:
     org.springframework: INFO
     com.learningapp: DEBUG
+
+# Generated API documentation. The contract is served at /v3/api-docs and the browsable
+# UI at /swagger-ui.html. Both are restricted to the ADMIN role in SecurityConfig.
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: false

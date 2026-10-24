@@ -3,48 +3,53 @@ package com.learningapp.service;
 import com.learningapp.dto.UserDto;
 import com.learningapp.dto.UserCreateRequest;
 import com.learningapp.exception.ConflictException;
-import com.learningapp.exception.ResourceNotFoundException;
 import com.learningapp.exception.UserAlreadyExistsException;
 import com.learningapp.model.User;
 import com.learningapp.model.UserRole;
+import com.learningapp.repository.ProgressRepository;
 import com.learningapp.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.learningapp.service.validation.UniqueIdentifierChecker;
+import com.learningapp.service.validation.ValidationUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 @Service
-public class UserService {
+public class UserService extends BaseService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+    private final ProgressRepository progressRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final UniqueIdentifierChecker uniqueIdentifierChecker;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    public UserService(UserRepository userRepository,
+                       ProgressRepository progressRepository,
+                       PasswordEncoder passwordEncoder,
+                       UniqueIdentifierChecker uniqueIdentifierChecker) {
+        this.userRepository = userRepository;
+        this.progressRepository = progressRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.uniqueIdentifierChecker = uniqueIdentifierChecker;
+    }
 
     public List<UserDto> getAllUsers() {
         return userRepository.findAll().stream()
-                .map(this::toDto).collect(Collectors.toList());
+                .map(UserDto::from).collect(Collectors.toList());
     }
 
     public UserDto getUserById(Long id) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
-        return toDto(user);
+        User user = requireFound(userRepository.findById(id), "User", id);
+        return UserDto.from(user);
     }
 
     public UserDto createUser(UserCreateRequest request) {
-        String username = request.getUsername().trim();
-        String email = request.getEmail().trim().toLowerCase(java.util.Locale.ROOT);
-        if (userRepository.existsByUsername(username)) {
-            throw new UserAlreadyExistsException("Username is already in use.");
-        }
-        if (userRepository.existsByEmailIgnoreCase(email)) {
-            throw new UserAlreadyExistsException("Email is already in use.");
-        }
+        String username = ValidationUtils.trimToDefault(request.getUsername(), "");
+        String email = ValidationUtils.trimToDefault(request.getEmail(), "").toLowerCase(Locale.ROOT);
+        uniqueIdentifierChecker.requireFreeForAdministration(username, email);
 
         User user = new User();
         user.setUsername(username);
@@ -52,44 +57,38 @@ public class UserService {
         user.setName(request.getName());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(UserRole.USER);
-        return toDto(userRepository.save(user));
+        return UserDto.from(userRepository.save(user));
     }
 
     public UserDto updateUser(Long id, UserDto userDto) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+        User user = requireFound(userRepository.findById(id), "User", id);
         user.setName(userDto.getName());
         user.setEmail(userDto.getEmail());
-        return toDto(userRepository.save(user));
+        return UserDto.from(userRepository.save(user));
     }
 
     @Transactional
     public void deleteUser(Long id) {
         List<User> administrators = userRepository.findAllByRoleForUpdate(UserRole.ADMIN);
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+        User user = requireFound(userRepository.findById(id), "User", id);
         if (user.getRole() == UserRole.ADMIN && administrators.size() <= 1) {
             throw new ConflictException("The last ADMIN account cannot be deleted.");
         }
+        // The progress table stores plain user identifiers rather than foreign keys, so the
+        // progress rows of the removed user are cleared explicitly.
+        progressRepository.deleteAllByUserId(user.getId());
         userRepository.delete(user);
     }
 
     @Transactional
     public void updateRole(Long id, UserRole role) {
-        if (role == null) {
-            throw new IllegalArgumentException("A valid role is required.");
-        }
+        ValidationUtils.requireNonNull(role, "A valid role is required.");
         List<User> administrators = userRepository.findAllByRoleForUpdate(UserRole.ADMIN);
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+        User user = requireFound(userRepository.findById(id), "User", id);
         if (user.getRole() == UserRole.ADMIN && role != UserRole.ADMIN && administrators.size() <= 1) {
             throw new ConflictException("The last ADMIN account cannot be demoted.");
         }
         user.setRole(role);
         userRepository.save(user);
-    }
-
-    private UserDto toDto(User user) {
-        return new UserDto(user.getId(), user.getUsername(), user.getEmail(), user.getName());
     }
 }

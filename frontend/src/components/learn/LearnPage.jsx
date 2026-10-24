@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import './learning.css';
 
 const LearnPage = () => (
-    <main className="learn-page">
+    <main className="learn-page" id="main-content" tabIndex={-1}>
         <header className="learn-heading">
             <p className="learn-eyebrow">YOUR LEARNING LIBRARY</p>
             <h1>Learn</h1>

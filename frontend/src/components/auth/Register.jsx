@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { getApiErrorMessage } from '../../api/apiClient';
 import { useAuth } from '../../context/AuthContext';
+import { isValidEmail } from '../../utils/validation';
 
 const initialFields = {
     firstName: '',
@@ -34,7 +35,7 @@ const Register = () => {
             setError('Complete every field to create your account.');
             return;
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+        if (!isValidEmail(fields.email)) {
             setError('Enter a valid email address.');
             return;
         }
@@ -59,7 +60,7 @@ const Register = () => {
     };
 
     return (
-        <main className="auth-shell">
+        <main className="auth-shell" id="main-content" tabIndex={-1}>
             <section className="auth-panel auth-panel-wide" aria-labelledby="register-title">
                 <div className="auth-mark" aria-hidden="true">✦</div>
                 <p className="auth-eyebrow">START YOUR JOURNEY</p>

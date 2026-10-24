@@ -19,7 +19,7 @@ const HomePage = () => {
     const qaidaLink = isAuthenticated ? '/learn/noorani-qaida' : '/register';
 
     return (
-        <main className="public-page">
+        <main className="public-page" id="main-content" tabIndex={-1}>
             <section className="public-hero">
                 <div className="public-hero-copy">
                     <p className="public-eyebrow">A THOUGHTFUL PLACE TO LEARN</p>

@@ -1,18 +1,26 @@
+# Local profile overrides. Activate with: spring.profiles.active=local
+# The same environment variables used by the default profile are honoured here.
 spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/juber
-    username: postgres
-    password: "0000"
-    driver-class-name: org.postgresql.Driver
+  config:
+    activate:
+      on-profile: local
 
-    jpa:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/juber}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:0000}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
       hibernate:
-        ddl-auto: update
-      show-sql: true
-      properties:
-        hibernate:
-          format_sql: true
-logging:
-  level:
-    org.springframework: INFO
-    com.learningapp: DEBUG
+        format_sql: true
+
+app:
+  password-reset:
+    # No SMTP server is assumed during local development, so the reset link is
+    # written to the application log instead of being emailed.
+    dev-mode: ${PASSWORD_RESET_DEV_MODE:true}

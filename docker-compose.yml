@@ -9,9 +9,12 @@ services:
       - "8080:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=dev
-      - DATABASE_URL=jdbc:mysql://db:3306/learning_app
-      - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=root
+      - DB_URL=jdbc:mysql://db:3306/learning_app
+      - DB_DRIVER=com.mysql.cj.jdbc.Driver
+      - DB_USERNAME=root
+      - DB_PASSWORD=root
+      - JWT_SECRET=${JWT_SECRET:-change-me-to-a-long-random-value-at-least-32-characters}
+      - CORS_ALLOWED_ORIGIN_PATTERNS=${CORS_ALLOWED_ORIGIN_PATTERNS:-http://localhost:*,http://127.0.0.1:*}
     depends_on:
       - db
 
@@ -31,6 +34,8 @@ services:
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:8080}
     depends_on:
       - backend
 

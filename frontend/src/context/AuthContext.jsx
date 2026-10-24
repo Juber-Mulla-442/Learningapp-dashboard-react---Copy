@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { AUTH_TOKEN_KEY } from '../api/apiClient';
 import * as authApi from '../api/authApi';
+import useSafeEffect from '../hooks/useSafeEffect';
 
 export const AuthContext = createContext(null);
 
@@ -9,29 +10,28 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        let active = true;
+    useSafeEffect((isActive) => {
         if (!token) {
             setLoading(false);
-            return () => { active = false; };
+            return undefined;
         }
 
         authApi.getCurrentUser()
             .then((currentUser) => {
-                if (active) setUser(currentUser);
+                if (isActive()) setUser(currentUser);
             })
             .catch(() => {
                 window.sessionStorage.removeItem(AUTH_TOKEN_KEY);
-                if (active) {
+                if (isActive()) {
                     setToken(null);
                     setUser(null);
                 }
             })
             .finally(() => {
-                if (active) setLoading(false);
+                if (isActive()) setLoading(false);
             });
 
-        return () => { active = false; };
+        return undefined;
     }, []);
 
     const saveAuthentication = async (authResponse) => {

@@ -1,53 +1,75 @@
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\config\SecurityConfig.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\controller\AdminQaidaController.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\controller\AuthController.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\controller\CourseController.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\controller\LessonController.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\controller\ProgressController.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\controller\QaidaController.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\controller\UserController.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\AuthRequest.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\AuthResponse.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\CourseDto.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\CurrentUserResponse.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\LessonDto.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\ProgressDto.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\ProgressUpdateRequest.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\QaidaLessonRequest.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\QaidaLessonResponse.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\QaidaSectionRequest.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\QaidaSectionResponse.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\RegisterRequest.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\RoleUpdateRequest.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\UserCreateRequest.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\dto\UserDto.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\exception\ConflictException.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\exception\GlobalExceptionHandler.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\exception\ResourceNotFoundException.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\exception\UserAlreadyExistsException.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\LearningAppApplication.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\model\Course.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\model\Lesson.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\model\Progress.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\model\QaidaLesson.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\model\QaidaSection.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\model\User.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\model\UserRole.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\repository\CourseRepository.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\repository\LessonRepository.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\repository\ProgressRepository.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\repository\QaidaLessonRepository.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\repository\QaidaSectionRepository.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\repository\UserRepository.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\security\JwtAuthenticationFilter.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\security\JwtTokenProvider.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\security\UserDetailsServiceImpl.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\AdminBootstrap.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\AuthService.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\CourseService.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\LessonService.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\ProgressService.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\QaidaLessonService.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\QaidaSectionSeeder.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\QaidaSectionService.java
-C:\Users\srsur\Juber\Learningapp-dashboard-react - Copy\backend\src\main\java\com\learningapp\service\UserService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\config\OpenApiConfig.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\config\SecurityConfig.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\AdminQaidaController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\AuthController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\BaseController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\CourseController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\LessonController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\MessageResponse.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\ProgressController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\QaidaController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\controller\UserController.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\AuthRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\AuthResponse.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\CourseDto.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\CurrentUserResponse.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\ForgotPasswordRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\LessonDto.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\ProgressDto.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\ProgressUpdateRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\QaidaExerciseLearnerResponse.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\QaidaExerciseRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\QaidaExerciseResponse.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\QaidaLessonRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\QaidaLessonResponse.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\QaidaSectionRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\QaidaSectionResponse.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\RegisterRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\ResetPasswordRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\RoleUpdateRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\UserCreateRequest.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\dto\UserDto.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\exception\ConflictException.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\exception\GlobalExceptionHandler.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\exception\ResourceNotFoundException.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\exception\UserAlreadyExistsException.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\LearningAppApplication.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\Course.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\Lesson.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\PasswordResetToken.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\Progress.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\QaidaExercise.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\QaidaLesson.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\QaidaSection.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\User.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\model\UserRole.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\CourseRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\LessonRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\PasswordResetTokenRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\ProgressRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\QaidaExerciseRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\QaidaLessonRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\QaidaSectionRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\repository\UserRepository.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\security\CurrentUserProvider.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\security\JwtAuthenticationFilter.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\security\JwtSecretProvider.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\security\JwtTokenProvider.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\security\UserDetailsServiceImpl.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\AdminBootstrap.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\AuthService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\BaseService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\CourseService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\LessonService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\PasswordResetNotifier.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\PasswordResetService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\ProgressService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\QaidaExerciseService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\QaidaLessonSeeder.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\QaidaLessonService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\QaidaSectionSeeder.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\QaidaSectionService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\UserService.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\validation\RequestValidator.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\validation\UniqueIdentifierChecker.java
+F:\Projects\UpdateApp\Learningapp-dashboard-react---Copy\backend\src\main\java\com\learningapp\service\validation\ValidationUtils.java

@@ -36,7 +36,7 @@ const Login = () => {
     };
 
     return (
-        <main className="auth-shell">
+        <main className="auth-shell" id="main-content" tabIndex={-1}>
             <section className="auth-panel" aria-labelledby="login-title">
                 <div className="auth-mark" aria-hidden="true">✦</div>
                 <p className="auth-eyebrow">WELCOME BACK</p>
@@ -82,6 +82,7 @@ const Login = () => {
                     </button>
                 </form>
 
+                <p className="auth-switch">Forgot your password? <Link to="/forgot-password">Reset it</Link></p>
                 <p className="auth-switch">New to Learning App? <Link to="/register">Create new account</Link></p>
             </section>
         </main>

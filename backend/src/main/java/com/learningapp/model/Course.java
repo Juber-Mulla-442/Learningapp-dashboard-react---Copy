@@ -14,6 +14,10 @@ public class Course {
     private String title;
     private String description;
 
+    /**
+     * The lessons of this course. The collection is lazy, so it is fetched in a single joined
+     * query when a list of courses is serialised rather than one query per course.
+     */
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Lesson> lessons;
 

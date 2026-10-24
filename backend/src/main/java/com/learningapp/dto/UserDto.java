@@ -1,5 +1,7 @@
 package com.learningapp.dto;
 
+import com.learningapp.model.User;
+
 public class UserDto {
 
     private Long id;
@@ -15,6 +17,16 @@ public class UserDto {
         this.username = username;
         this.email = email;
         this.name = name;
+    }
+
+    /**
+     * Builds the representation of a user.
+     *
+     * <p>The password is deliberately not carried, so a response can be sent without thinking
+     * about the credential.
+     */
+    public static UserDto from(User user) {
+        return new UserDto(user.getId(), user.getUsername(), user.getEmail(), user.getName());
     }
 
     public Long getId() {

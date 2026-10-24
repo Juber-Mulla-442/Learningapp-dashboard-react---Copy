@@ -12,5 +12,6 @@
 
     <modules>
         <module>backend</module>
+        <module>backend-perf</module>
     </modules>
 </project>

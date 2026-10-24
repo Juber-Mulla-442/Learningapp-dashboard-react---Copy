@@ -1,1 +1,54 @@
 html, body, #root { min-height: 100%; }
+
+/*
+ * A visible focus indicator.
+ *
+ * Almost every control in the application draws its own border and background,
+ * and the two form styles set `outline: 0` to keep the border from doubling
+ * up with the browser's own ring. Without a replacement, a keyboard user had
+ * no way of telling which control was focused. This rule puts that back for
+ * every interactive element, and `:focus-visible` keeps it out of the way of
+ * a mouse click, which is where the ring is only noise.
+ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid #c9a8f6;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/*
+ * The skip link.
+ *
+ * It is the first element in the tab order but stays out of the way until it
+ * is focused, at which point it appears in the top left corner.
+ */
+.skip-link {
+    position: absolute;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    padding: 10px 16px;
+    color: #2a183e;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    transform: translateY(-120%);
+    transition: transform .15s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/*
+ * The target of the skip link is the main region of the page. It only exists
+ * to give the link a destination, so it must not draw a border of its own.
+ */
+#main-content:focus {
+    outline: none;
+}
