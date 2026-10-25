@@ -180,7 +180,7 @@ a.learn-subject-card:hover { transform: translateY(-2px); border-color: rgba(176
 }
 .alphabet-cell-letter {
   color: #f8f5fc;
-  font-family: "Noto Naskh Arabic", serif;
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
   font-size: clamp(1.8rem, 5vw, 2.8rem);
   font-weight: 700;
   line-height: 1;
