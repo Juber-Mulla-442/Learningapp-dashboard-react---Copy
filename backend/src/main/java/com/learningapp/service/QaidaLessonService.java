@@ -48,7 +48,7 @@ public class QaidaLessonService extends BaseService {
     public QaidaLessonResponse createLesson(QaidaLessonRequest request) {
         QaidaSection section = sectionService.findSection(request.getSectionId());
         requestValidator.requireFreeQaidaLessonOrder(section.getId(), request.getOrder(), null);
-        requestValidator.requirePublishableContent(request);
+        requestValidator.validateQaidaLessonRequest(request);
 
         QaidaLesson lesson = new QaidaLesson();
         lesson.setSection(section);
@@ -61,7 +61,7 @@ public class QaidaLessonService extends BaseService {
         QaidaLesson lesson = requireFound(lessonRepository.findById(id), "Qaida lesson", id);
         QaidaSection section = sectionService.findSection(request.getSectionId());
         requestValidator.requireFreeQaidaLessonOrder(section.getId(), request.getOrder(), id);
-        requestValidator.requirePublishableContent(request);
+        requestValidator.validateQaidaLessonRequest(request);
 
         lesson.setSection(section);
         apply(lesson, request);
@@ -77,7 +77,6 @@ public class QaidaLessonService extends BaseService {
     private void apply(QaidaLesson lesson, QaidaLessonRequest request) {
         lesson.setTitle(request.getTitle().trim());
         lesson.setDescription(request.getDescription().trim());
-        lesson.setContent(request.getContent());
         if (request.getLetters() != null) {
             lesson.setLetters(request.getLetters());
         }

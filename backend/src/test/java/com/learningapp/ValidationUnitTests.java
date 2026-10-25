@@ -16,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
@@ -227,39 +228,20 @@ class ValidationUnitTests {
     }
 
     @Test
-    void aPublishedLessonHasToCarryContent() {
+    void aPublishedLessonDoesNotRequireContent() {
         QaidaLessonRequest published = new QaidaLessonRequest();
         published.setPublished(true);
-        published.setContent("   ");
 
-        assertEquals("Published lessons require content.",
-                assertThrows(IllegalArgumentException.class,
-                        () -> validator().requirePublishableContent(published)).getMessage());
+        assertDoesNotThrow(() -> validator().validateQaidaLessonRequest(published));
     }
 
     @Test
-    void aPublishedLessonWithoutContentAtAllIsRefused() {
+    void aPublishedLessonWithInvalidLettersIsRefused() {
         QaidaLessonRequest published = new QaidaLessonRequest();
         published.setPublished(true);
+        published.setLetters("not-json");
 
         assertThrows(IllegalArgumentException.class,
-                () -> validator().requirePublishableContent(published));
-    }
-
-    @Test
-    void anUnpublishedLessonDoesNotNeedContent() {
-        QaidaLessonRequest unpublished = new QaidaLessonRequest();
-        unpublished.setPublished(false);
-
-        validator().requirePublishableContent(unpublished);
-    }
-
-    @Test
-    void aPublishedLessonWithContentIsAccepted() {
-        QaidaLessonRequest published = new QaidaLessonRequest();
-        published.setPublished(true);
-        published.setContent("The content");
-
-        validator().requirePublishableContent(published);
+                () -> validator().validateQaidaLessonRequest(published));
     }
 }

@@ -7,6 +7,7 @@ public class QaidaLessonResponse {
     private final Long sectionId;
     private final String title;
     private final String description;
+    // Exposes preserved legacy values until the database column can be retired.
     private final String content;
     private final String letters;
     private final Integer order;

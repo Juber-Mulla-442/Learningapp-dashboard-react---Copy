@@ -14,7 +14,7 @@ import useSafeEffect from '../../hooks/useSafeEffect';
 import './adminQaida.css';
 
 const emptySection = { title: '', description: '', order: '' };
-const emptyLesson = { title: '', description: '', content: '', order: '', published: false };
+const emptyLesson = { title: '', description: '', content: '', letters: '', order: '', published: false };
 
 const initialState = {
     sections: [],
@@ -35,6 +35,21 @@ const initialState = {
  * holds. Nine separate `useState` calls allowed those to drift apart, so the
  * whole screen is now one reducer and every change goes through an action.
  */
+
+const formatLettersForForm = (letters) => {
+    if (!letters) return '';
+
+    try {
+        const parsed = JSON.parse(letters);
+        if (Array.isArray(parsed)) {
+            return parsed.map((item) => item.letter).filter(Boolean).join(' ');
+        }
+    } catch {
+        // Keep unparsed saved text visible so it can be corrected in the form.
+    }
+
+    return letters;
+};
 const adminQaidaReducer = (state, action) => {
     switch (action.type) {
         case 'sectionsLoaded': {
@@ -72,6 +87,7 @@ const adminQaidaReducer = (state, action) => {
                         title: action.lesson.title,
                         description: action.lesson.description,
                         content: action.lesson.content || '',
+                        letters: formatLettersForForm(action.lesson.letters),
                         order: action.lesson.order,
                         published: action.lesson.published,
                     }
@@ -143,7 +159,7 @@ const AdminQaidaPage = () => {
     const saveSection = async (event) => {
         event.preventDefault();
         dispatch({ type: 'message' });
-        const request = { ...sectionForm, order: Number(sectionForm.order) };
+        const request = { ...sectionForm, order: Number(sectionForm.order) };;
         try {
             const saved = editingSectionId
                 ? await updateQaidaSection(editingSectionId, request)
@@ -175,7 +191,15 @@ const AdminQaidaPage = () => {
     const saveLesson = async (event) => {
         event.preventDefault();
         dispatch({ type: 'message' });
-        const request = { ...lessonForm, sectionId: Number(selectedSectionId), order: Number(lessonForm.order) };
+        const request = {
+    ...lessonForm,
+    content: lessonForm.description,
+    letters: JSON.stringify(
+        lessonForm.letters.trim().split(/\s+/).filter(Boolean).map((letter) => ({ letter }))
+    ),
+    sectionId: Number(selectedSectionId),
+    order: Number(lessonForm.order),
+};
         try {
             if (editingLessonId) await updateQaidaLesson(editingLessonId, request);
             else await createQaidaLesson(request);
@@ -267,7 +291,7 @@ const AdminQaidaPage = () => {
                         <h3>{editingLessonId ? 'Edit lesson' : 'Add lesson'}</h3>
                         <label>Title<input required maxLength="255" value={lessonForm.title} name="title" onChange={handleLessonChange} /></label>
                         <label>Description<textarea required maxLength="1000" value={lessonForm.description} name="description" onChange={handleLessonChange} /></label>
-                        <label>Content<textarea value={lessonForm.content} name="content" onChange={handleLessonChange} /></label>
+                        <label>Letters<textarea value={lessonForm.letters} name="letters" onChange={handleLessonChange} placeholder="Enter letters separated by spaces, e.g. لا با را لب كت كا" /></label>
                         <label>Order<input required type="number" min="1" value={lessonForm.order} name="order" onChange={handleLessonChange} /></label>
                         <label className="admin-published-toggle"><input type="checkbox" checked={lessonForm.published} name="published" onChange={handleLessonChange} /> Published</label>
                         <div className="admin-form-actions">

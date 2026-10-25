@@ -48,19 +48,6 @@ const qaidaLessonReducer = (state, action) => {
 
 export { qaidaLessonReducer, initialState as qaidaLessonInitialState };
 
-const getLessonInstructions = (content) => {
-    if (!content) {
-        return 'Practice each letter slowly. Identify the letter and its dot position, then read from right to left. Repeat each letter several times until you feel comfortable.';
-    }
-
-    try {
-        const parsedContent = JSON.parse(content);
-        return [parsedContent.introduction, parsedContent.instructions].filter(Boolean).join('\n\n') || content;
-    } catch {
-        return content;
-    }
-};
-
 const QaidaLessonPage = () => {
     const { sectionId, lessonId } = useParams();
     const [state, dispatch] = useReducer(qaidaLessonReducer, initialState);
@@ -151,14 +138,6 @@ const QaidaLessonPage = () => {
                             <section className="lesson-bismillah-section" aria-label="Bismillah">
                                 <div className="lesson-bismillah">{bismillahText}</div>
                             </section>
-
-                            <section className="lesson-instructions" aria-label="Instructions">
-                                <h3 className="lesson-section-title">Instructions</h3>
-                                <p className="lesson-instructions-text">
-                                    {getLessonInstructions(lesson?.content)}
-                                </p>
-                            </section>
-
                             <section className="lesson-alphabet-section" aria-label="Arabic alphabet grid">
                                 <h3 className="lesson-section-title">Explore the letters</h3>
 

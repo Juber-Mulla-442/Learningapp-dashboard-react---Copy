@@ -17,6 +17,7 @@ public class QaidaLessonRequest {
     @Size(max = 1000)
     private String description;
 
+    // Accepts the legacy Admin payload; the lesson service no longer persists it.
     private String content;
 
     private String letters;

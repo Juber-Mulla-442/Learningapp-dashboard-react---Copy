@@ -17,23 +17,6 @@ const initialState = {
     error: '',
 };
 
-const getLessonContentBlocks = (content) => {
-    if (!content) return [];
-
-    try {
-        const parsedContent = JSON.parse(content);
-        if (parsedContent && typeof parsedContent === 'object' && !Array.isArray(parsedContent)) {
-            return [parsedContent.introduction, parsedContent.instructions]
-                .filter((value) => typeof value === 'string' && value.trim());
-        }
-    } catch {
-        return [content];
-    }
-
-    return [];
-};
-
-
 /**
  * The state of this screen is one situation, not four separate values: the
  * request is running, it failed, or it succeeded with a section and its
@@ -98,7 +81,6 @@ request.then(({ section: sectionData, lessons: lessonData }) => {
                         {lessons.length ? (
     lessons.map((lesson) => {
         const letters = parseLetterData(lesson);
-        const contentBlocks = getLessonContentBlocks(lesson.content);
 
         return (
             <React.Fragment key={lesson.id}>
@@ -108,10 +90,7 @@ request.then(({ section: sectionData, lessons: lessonData }) => {
                     )}
 
                     <section aria-label={`${lesson.title} learning content`}>
-                        {contentBlocks.map((block, index) => (
-                            <p className="lesson-instructions-text" key={index}>{block}</p>
-                        ))}
-
+                    
                         {letters.length > 0 && (
                             <div className="alphabet-grid" role="grid" aria-label={`${lesson.title} letters`}>
                                 {letters.map((letter, index) => (

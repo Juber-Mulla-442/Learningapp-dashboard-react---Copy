@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-@Order(2)
+@Order(3)
 public class QaidaLessonSeeder implements ApplicationRunner {
     private final QaidaLessonRepository lessonRepository;
     private final QaidaSectionRepository sectionRepository;
@@ -38,11 +38,6 @@ public class QaidaLessonSeeder implements ApplicationRunner {
     private void seedAlphabetLesson() throws Exception {
         QaidaSection section = findAlphabetSection();
         if (lessonRepository.existsBySection_IdAndDisplayOrder(section.getId(), 1)) return;
-
-        String lessonOneContent = objectMapper.writeValueAsString(Map.of(
-                "introduction", "The Arabic alphabet, called al-huruf al-abjad, consists of 28 letters.",
-                "instructions", "Practice each letter slowly. Identify the letter and its dot position, then read from right to left. Repeat each letter several times until you feel comfortable."
-        ));
 
         String lettersJson = objectMapper.writeValueAsString(List.of(
                 Map.of("letter", "ا", "name", "Alif", "transliteration", "A"),
@@ -79,7 +74,6 @@ public class QaidaLessonSeeder implements ApplicationRunner {
         lesson.setSection(section);
         lesson.setTitle("The Alphabets");
         lesson.setDescription("Meet the Arabic letters and their forms.");
-        lesson.setContent(lessonOneContent);
         lesson.setLetters(lettersJson);
         lesson.setDisplayOrder(1);
         lesson.setPublished(true);
@@ -93,59 +87,56 @@ public class QaidaLessonSeeder implements ApplicationRunner {
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException(
                         "Qaida section 2 (Joint Letters) must exist before its lesson can be seeded."));
-                     if (lessonRepository.existsBySection_IdAndDisplayOrder(section.getId(), 1)) {
+        if (lessonRepository.existsBySection_IdAndDisplayOrder(section.getId(), 1)) {
         return;
     }
-
 
         QaidaLesson lesson = lessonRepository.findAllBySection_IdOrderByDisplayOrderAsc(section.getId()).stream()
                 .filter(item -> Integer.valueOf(1).equals(item.getDisplayOrder()))
                 .findFirst()
                 .orElseGet(QaidaLesson::new);
 
+        String lettersJson = objectMapper.writeValueAsString(List.of(
+                Map.of("letter", "لا"),
+                Map.of("letter", "با"),
+                Map.of("letter", "را"),
+                Map.of("letter", "لا"),
+                Map.of("letter", "ا"),
+                Map.of("letter", "لب"),
+                Map.of("letter", "لا"),
+                Map.of("letter", "ح"),
+                Map.of("letter", "لا"),
+                Map.of("letter", "ل"),
+                Map.of("letter", "ي"),
+                Map.of("letter", "ب"),
+                Map.of("letter", "ب"),
+                Map.of("letter", "ك"),
+                Map.of("letter", "ك"),
+                Map.of("letter", "ت"),
+                Map.of("letter", "ب"),
+                Map.of("letter", "ث"),
+                Map.of("letter", "كت"),
+                Map.of("letter", "كا"),
+                Map.of("letter", "ن"),
+                Map.of("letter", "ب"),
+                Map.of("letter", "ي"),
+                Map.of("letter", "ن"),
+                Map.of("letter", "ث"),
+                Map.of("letter", "يس"),
+                Map.of("letter", "بس"),
+                Map.of("letter", "ثا"),
+                Map.of("letter", "يا"),
+                Map.of("letter", "تا"),
+                Map.of("letter", "ثے"),
+                Map.of("letter", "جھ"),
+                Map.of("letter", "ش"),
+                Map.of("letter", "ش"),
+                Map.of("letter", "س")
+        ));
         lesson.setSection(section);
         lesson.setTitle("Joint Letters");
         lesson.setDescription("Learn how Arabic letters join together to form connected letter combinations.");
-        lesson.setContent(objectMapper.writeValueAsString(Map.of(
-                "introduction", "In this lesson we will learn how words are formed by joining alphabets. Have your students identify every alphabet in a word, e.g. (ب) is actually (ب + ا). We will also learn the different shapes of particular letters, e.g. (ي).",
-                "letters", List.of(
-                        Map.of("letter", "لا"),
-                        Map.of("letter", "با"),
-                        Map.of("letter", "را"),
-                        Map.of("letter", "لا"),
-                        Map.of("letter", "ا"),
-                        Map.of("letter", "لب"),
-                        Map.of("letter", "لا"),
-                        Map.of("letter", "ح"),
-                        Map.of("letter", "لا"),
-                        Map.of("letter", "ل"),
-                        Map.of("letter", "ي"),
-                        Map.of("letter", "ب"),
-                        Map.of("letter", "ب"),
-                        Map.of("letter", "ك"),
-                        Map.of("letter", "ك"),
-                        Map.of("letter", "ت"),
-                        Map.of("letter", "ب"),
-                        Map.of("letter", "ث"),
-                        Map.of("letter", "كت"),
-                        Map.of("letter", "كا"),
-                        Map.of("letter", "ن"),
-                        Map.of("letter", "ب"),
-                        Map.of("letter", "ي"),
-                        Map.of("letter", "ن"),
-                        Map.of("letter", "ث"),
-                        Map.of("letter", "يس"),
-                        Map.of("letter", "بس"),
-                        Map.of("letter", "ثا"),
-                        Map.of("letter", "يا"),
-                        Map.of("letter", "تا"),
-                        Map.of("letter", "ثے"),
-                        Map.of("letter", "جھ"),
-                        Map.of("letter", "ش"),
-                        Map.of("letter", "ش"),
-                        Map.of("letter", "س")
-                )
-        )));
+        lesson.setLetters(lettersJson);
         lesson.setDisplayOrder(1);
         lesson.setPublished(true);
         lessonRepository.save(lesson);

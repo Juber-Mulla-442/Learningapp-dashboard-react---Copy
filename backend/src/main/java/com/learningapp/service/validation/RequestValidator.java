@@ -109,14 +109,7 @@ public class RequestValidator {
         }
     }
 
-    /**
-     * Requires a published lesson to carry content, because a published lesson without content
-     * would be shown to learners as an empty page.
-     */
-    public void requirePublishableContent(QaidaLessonRequest request) {
-        if (request.isPublished() && !StringUtils.hasText(request.getContent())) {
-            throw new IllegalArgumentException("Published lessons require content.");
-        }
+    public void validateQaidaLessonRequest(QaidaLessonRequest request) {
         if (StringUtils.hasText(request.getLetters())) {
             try {
                 objectMapper.readValue(request.getLetters(), new TypeReference<List<QaidaLesson.LetterData>>() {

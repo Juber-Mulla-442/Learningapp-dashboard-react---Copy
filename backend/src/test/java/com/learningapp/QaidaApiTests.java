@@ -25,6 +25,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -249,7 +250,7 @@ class QaidaApiTests {
                         .header("Authorization", bearer(userToken)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.sectionId").value(section.getId()))
-                .andExpect(jsonPath("$.content").value("Lesson content one"));
+                .andExpect(jsonPath("$.content").value(nullValue()));
 
         mockMvc.perform(get("/api/qaida/sections/{id}", 999999)
                         .header("Authorization", bearer(userToken)))
@@ -313,8 +314,13 @@ class QaidaApiTests {
         mockMvc.perform(post("/api/admin/qaida/lessons")
                         .header("Authorization", bearer(token))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(lessonJson(section.getId(), "Empty published", 2, true, "")))
-                .andExpect(status().isBadRequest());
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "sectionId", section.getId(),
+                                "title", "Published without legacy content",
+                                "description", "A valid lesson description",
+                                "order", 2,
+                                "published", true))))
+                .andExpect(status().isCreated());
     }
 
     private User createUser(String username, UserRole role) {

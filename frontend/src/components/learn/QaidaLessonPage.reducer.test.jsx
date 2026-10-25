@@ -1,4 +1,5 @@
 import { qaidaLessonReducer, qaidaLessonInitialState } from './QaidaLessonPage';
+import { parseLetterData } from '../../api/qaidaApi';
 
 /**
  * As on the section list, the three values describe one situation: the
@@ -18,6 +19,20 @@ describe('qaidaLessonReducer', () => {
 
     it('starts with the request running', () => {
         expect(qaidaLessonInitialState).toEqual({ lesson: null, letters: [], loading: true, error: '' });
+    });
+
+    describe('parseLetterData', () => {
+        it('reads lesson letters from the dedicated letters field', () => {
+            const letters = [{ letter: 'لا' }, { letter: 'با' }];
+
+            expect(parseLetterData({ letters: JSON.stringify(letters) })).toEqual(letters);
+        });
+
+        it('does not use legacy content as a letters fallback', () => {
+            expect(parseLetterData({
+                content: JSON.stringify({ letters: [{ letter: 'لا' }] }),
+            })).toEqual([]);
+        });
     });
 
     it('holds the lesson once the request has succeeded', () => {

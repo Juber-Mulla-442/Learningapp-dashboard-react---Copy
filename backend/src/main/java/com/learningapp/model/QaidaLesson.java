@@ -41,6 +41,7 @@ public class QaidaLesson {
     @Column(nullable = false, length = 1000)
     private String description;
 
+    // Kept temporarily so existing lesson text remains available during migration.
     @Column(columnDefinition = "text")
     private String content;
 

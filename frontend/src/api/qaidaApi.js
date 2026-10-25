@@ -73,15 +73,9 @@ export const deleteExercise = async (exerciseId) => {
 
 export const getPublishedQaidaLesson = async (lessonId) => {
     const response = await apiClient.get(`/qaida/lessons/${lessonId}`);
-    // The backend returns letters as an array within the content JSON, or as a top-level field
-    // Either way we want to preserve the raw data for component-level parsing
     return response.data;
 };
 
-// Parse the letters data from a lesson API response.
-// The backend returns either:
-//   - letters array as part of the content JSON in the `content` field
-//   - letters array as a separate `letters` field on the lesson object
 export const parseLetterData = (response) => {
     if (!response) return [];
 
@@ -92,17 +86,7 @@ export const parseLetterData = (response) => {
             const parsedLetters = JSON.parse(response.letters);
             if (Array.isArray(parsedLetters)) return parsedLetters;
         } catch {
-            // Fall through to content parsing for older lesson responses.
-        }
-    }
-
-    if (typeof response.content === 'string') {
-        try {
-            const parsedContent = JSON.parse(response.content);
-            if (Array.isArray(parsedContent.letters)) return parsedContent.letters;
-            if (Array.isArray(parsedContent)) return parsedContent;
-        } catch {
-            // Plain-text lesson content does not contain alphabet data.
+            return [];
         }
     }
 
